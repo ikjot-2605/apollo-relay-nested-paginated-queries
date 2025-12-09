@@ -1,0 +1,58 @@
+"""Exposes a URL that specifies the behavior of this scalar."""
+directive @specifiedBy(
+  """The URL that specifies the behavior of this scalar."""
+  url: String!
+) on SCALAR
+
+"""
+Indicates exactly one field must be supplied and this field must not be `null`.
+"""
+directive @oneOf on INPUT_OBJECT
+
+interface Node {
+  id: ID!
+}
+
+type PageInfo {
+  hasNextPage: Boolean!
+  endCursor: String
+  hasPreviousPage: Boolean!
+  startCursor: String
+}
+
+type Query {
+  threads(first: Int, after: String): ThreadConnection!
+  node(id: ID!): Node
+}
+
+type Reply implements Node {
+  id: ID!
+  text: String!
+}
+
+type ReplyConnection {
+  edges: [ReplyEdge!]!
+  pageInfo: PageInfo!
+}
+
+type ReplyEdge {
+  node: Reply
+  cursor: String!
+}
+
+type Thread implements Node {
+  id: ID!
+  title: String!
+  replies(first: Int, after: String): ReplyConnection!
+}
+
+type ThreadConnection {
+  edges: [ThreadEdge!]!
+  pageInfo: PageInfo!
+}
+
+type ThreadEdge {
+  node: Thread
+  cursor: String!
+}
+
