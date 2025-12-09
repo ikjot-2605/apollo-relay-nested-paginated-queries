@@ -1,4 +1,4 @@
-import { graphql } from 'react-relay';
+import { graphql } from '@graphitation/graphql-js-tag';
 import React from 'react';
 
 

@@ -1,5 +1,6 @@
 import React from 'react';
-import { graphql, usePaginationFragment } from 'react-relay';
+import { graphql } from '@graphitation/graphql-js-tag';
+import { usePaginationFragment } from '@graphitation/apollo-react-relay-duct-tape';
 import type { ThreadReplies_thread$key } from './__generated__/ThreadReplies_thread.graphql';
 
 type Props = {

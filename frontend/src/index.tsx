@@ -1,7 +1,8 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { RelayEnvironmentProvider, loadQuery } from 'react-relay/hooks';
-import { environment } from './environment';
+import { ApolloProvider } from '@apollo/client/react';
+import { useLazyLoadQuery } from '@graphitation/apollo-react-relay-duct-tape';
+import { apolloClient } from './environment';
 import { ThreadsRoot } from './ThreadsRoot';
 import { ThreadsRootQuery } from './ThreadsRootQuery';
 import type { ThreadsRootQuery as ThreadsRootQueryType } from './__generated__/ThreadsRootQuery.graphql';
@@ -37,21 +38,36 @@ class ErrorBoundary extends React.Component<
   }
 }
 
-const preloadedQuery = loadQuery<ThreadsRootQueryType>(
-  environment,
-  ThreadsRootQuery,
-  { count: 5, cursor: null }
-);
+// Component to use useLazyLoadQuery hook from duct-tape
+const App: React.FC = () => {
+  const { data, error } = useLazyLoadQuery<ThreadsRootQueryType>(
+    ThreadsRootQuery,
+    { count: 5, cursor: null }
+  );
+
+  console.log('Query state:', { data, error });
+
+  if (error) {
+    console.error('Query error:', error);
+    return <div>Error: {error.message}</div>;
+  }
+
+  if (!data) {
+    console.log('Loading initial data...');
+    return <div>Loading threads...</div>;
+  }
+
+  console.log('Data loaded, passing to ThreadsRoot');
+  return <ThreadsRoot queryRef={data} />;
+};
 
 const rootEl = document.getElementById('root')!;
 const root = ReactDOM.createRoot(rootEl);
 
 root.render(
   <ErrorBoundary>
-    <RelayEnvironmentProvider environment={environment}>
-      <React.Suspense fallback={<div>Loading threads...</div>}>
-        <ThreadsRoot preloadedQuery={preloadedQuery} />
-      </React.Suspense>
-    </RelayEnvironmentProvider>
+    <ApolloProvider client={apolloClient}>
+      <App />
+    </ApolloProvider>
   </ErrorBoundary>
 );
