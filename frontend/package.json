@@ -6,21 +6,26 @@
   "scripts": {
     "start": "webpack serve --config webpack.config.js",
     "build": "webpack --config webpack.config.js",
-    "relay": "relay-compiler --watch",
-    "relay:build": "relay-compiler"
+    "relay": "npx @graphitation/apollo-react-relay-duct-tape-compiler --schema ./schema.graphql --src ./src --watch",
+    "relay:build": "npx @graphitation/apollo-react-relay-duct-tape-compiler --schema ./schema.graphql --src ./src"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@apollo/client": "^3.6.9",
+    "@graphitation/apollo-react-relay-duct-tape": "^1.4.22",
+    "@graphitation/graphql-js-tag": "^0.10.0",
     "react": "^19.2.1",
     "react-dom": "^19.2.1",
-    "react-relay": "^20.1.1"
+    "react-relay": "^20.1.1",
+    "rxjs": "^7.8.2"
   },
   "devDependencies": {
     "@babel/core": "^7.23.0",
     "@babel/preset-react": "^7.23.0",
     "@babel/preset-typescript": "^7.23.0",
+    "@graphitation/apollo-react-relay-duct-tape-compiler": "^1.8.8",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
     "@types/react-relay": "^18.2.1",

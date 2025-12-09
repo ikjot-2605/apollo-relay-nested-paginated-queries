@@ -1,255 +1,390 @@
-/**
- * @generated SignedSource<<d85ff74e378711839c636e53b03144c2>>
- * @lightSyntaxTransform
- * @nogrep
- */
-
+// @apollo-react-relay-duct-tape
 /* tslint:disable */
 /* eslint-disable */
 // @ts-nocheck
 
-import { ConcreteRequest } from 'relay-runtime';
-import { FragmentRefs } from "relay-runtime";
-export type ThreadRepliesPaginationQuery$variables = {
-  count?: number | null | undefined;
-  cursor?: string | null | undefined;
-  id: string;
+import { FragmentRefs } from "@graphitation/apollo-react-relay-duct-tape";
+export type ThreadRepliesPaginationQueryVariables = {
+    count?: number | null | undefined;
+    cursor?: string | null | undefined;
+    id: string;
 };
-export type ThreadRepliesPaginationQuery$data = {
-  readonly node: {
-    readonly " $fragmentSpreads": FragmentRefs<"ThreadReplies_thread">;
-  } | null | undefined;
+export type ThreadRepliesPaginationQueryResponse = {
+    readonly node: {
+        readonly " $fragmentSpreads": FragmentRefs<"ThreadReplies_thread">;
+    } | null;
 };
 export type ThreadRepliesPaginationQuery = {
-  response: ThreadRepliesPaginationQuery$data;
-  variables: ThreadRepliesPaginationQuery$variables;
+    readonly response: ThreadRepliesPaginationQueryResponse;
+    readonly variables: ThreadRepliesPaginationQueryVariables;
 };
 
-const node: ConcreteRequest = (function(){
-var v0 = [
-  {
-    "defaultValue": 2,
-    "kind": "LocalArgument",
-    "name": "count"
-  },
-  {
-    "defaultValue": null,
-    "kind": "LocalArgument",
-    "name": "cursor"
-  },
-  {
-    "defaultValue": null,
-    "kind": "LocalArgument",
-    "name": "id"
+
+export const documents: import("@graphitation/apollo-react-relay-duct-tape-compiler").CompiledArtefactModule = (function(){
+var v0 = {
+  "kind": "Name",
+  "value": "ThreadRepliesPaginationQuery"
+},
+v1 = {
+  "kind": "Variable",
+  "name": {
+    "kind": "Name",
+    "value": "count"
   }
-],
-v1 = [
-  {
-    "kind": "Variable",
-    "name": "id",
-    "variableName": "id"
-  }
-],
+},
 v2 = {
-  "alias": null,
-  "args": null,
-  "kind": "ScalarField",
-  "name": "__typename",
-  "storageKey": null
+  "kind": "Name",
+  "value": "cursor"
 },
 v3 = {
-  "alias": null,
-  "args": null,
-  "kind": "ScalarField",
-  "name": "id",
-  "storageKey": null
+  "kind": "Variable",
+  "name": (v2/*: any*/)
 },
-v4 = [
+v4 = {
+  "kind": "Name",
+  "value": "id"
+},
+v5 = {
+  "kind": "Variable",
+  "name": (v4/*: any*/)
+},
+v6 = [
   {
-    "kind": "Variable",
-    "name": "after",
-    "variableName": "cursor"
-  },
-  {
-    "kind": "Variable",
-    "name": "first",
-    "variableName": "count"
-  }
-];
-return {
-  "fragment": {
-    "argumentDefinitions": (v0/*: any*/),
-    "kind": "Fragment",
-    "metadata": null,
-    "name": "ThreadRepliesPaginationQuery",
-    "selections": [
-      {
-        "alias": null,
-        "args": (v1/*: any*/),
-        "concreteType": null,
-        "kind": "LinkedField",
-        "name": "node",
-        "plural": false,
-        "selections": [
-          {
-            "args": [
-              {
-                "kind": "Variable",
-                "name": "count",
-                "variableName": "count"
-              },
-              {
-                "kind": "Variable",
-                "name": "cursor",
-                "variableName": "cursor"
-              }
-            ],
-            "kind": "FragmentSpread",
-            "name": "ThreadReplies_thread"
-          }
-        ],
-        "storageKey": null
+    "kind": "VariableDefinition",
+    "variable": (v1/*: any*/),
+    "type": {
+      "kind": "NamedType",
+      "name": {
+        "kind": "Name",
+        "value": "Int"
       }
-    ],
-    "type": "Query",
-    "abstractKey": null
+    },
+    "defaultValue": {
+      "kind": "IntValue",
+      "value": "2"
+    }
   },
-  "kind": "Request",
-  "operation": {
-    "argumentDefinitions": (v0/*: any*/),
-    "kind": "Operation",
-    "name": "ThreadRepliesPaginationQuery",
+  {
+    "kind": "VariableDefinition",
+    "variable": (v3/*: any*/),
+    "type": {
+      "kind": "NamedType",
+      "name": {
+        "kind": "Name",
+        "value": "String"
+      }
+    }
+  },
+  {
+    "kind": "VariableDefinition",
+    "variable": (v5/*: any*/),
+    "type": {
+      "kind": "NonNullType",
+      "type": {
+        "kind": "NamedType",
+        "name": {
+          "kind": "Name",
+          "value": "ID"
+        }
+      }
+    }
+  }
+],
+v7 = {
+  "kind": "Name",
+  "value": "node"
+},
+v8 = [
+  {
+    "kind": "Argument",
+    "name": (v4/*: any*/),
+    "value": (v5/*: any*/)
+  }
+],
+v9 = {
+  "kind": "Field",
+  "name": {
+    "kind": "Name",
+    "value": "__typename"
+  }
+},
+v10 = {
+  "kind": "Name",
+  "value": "ThreadReplies_thread_1G22uz"
+},
+v11 = {
+  "kind": "FragmentSpread",
+  "name": (v10/*: any*/)
+},
+v12 = {
+  "kind": "Field",
+  "name": (v4/*: any*/)
+},
+v13 = {
+  "kind": "FragmentDefinition",
+  "name": (v10/*: any*/),
+  "typeCondition": {
+    "kind": "NamedType",
+    "name": {
+      "kind": "Name",
+      "value": "Thread"
+    }
+  },
+  "selectionSet": {
+    "kind": "SelectionSet",
     "selections": [
+      (v12/*: any*/),
       {
-        "alias": null,
-        "args": (v1/*: any*/),
-        "concreteType": null,
-        "kind": "LinkedField",
-        "name": "node",
-        "plural": false,
-        "selections": [
-          (v2/*: any*/),
-          (v3/*: any*/),
-          {
-            "kind": "InlineFragment",
-            "selections": [
-              {
-                "alias": null,
-                "args": (v4/*: any*/),
-                "concreteType": "ReplyConnection",
-                "kind": "LinkedField",
-                "name": "replies",
-                "plural": false,
+        "kind": "Field",
+        "name": {
+          "kind": "Name",
+          "value": "replyWrapper"
+        },
+        "selectionSet": {
+          "kind": "SelectionSet",
+          "selections": [
+            (v12/*: any*/),
+            {
+              "kind": "Field",
+              "name": {
+                "kind": "Name",
+                "value": "replies"
+              },
+              "arguments": [
+                {
+                  "kind": "Argument",
+                  "name": {
+                    "kind": "Name",
+                    "value": "first"
+                  },
+                  "value": (v1/*: any*/)
+                },
+                {
+                  "kind": "Argument",
+                  "name": {
+                    "kind": "Name",
+                    "value": "after"
+                  },
+                  "value": (v3/*: any*/)
+                }
+              ],
+              "directives": [
+                {
+                  "kind": "Directive",
+                  "name": {
+                    "kind": "Name",
+                    "value": "connection"
+                  },
+                  "arguments": [
+                    {
+                      "kind": "Argument",
+                      "name": {
+                        "kind": "Name",
+                        "value": "key"
+                      },
+                      "value": {
+                        "kind": "StringValue",
+                        "value": "ThreadReplies_replies",
+                        "block": false
+                      }
+                    }
+                  ]
+                }
+              ],
+              "selectionSet": {
+                "kind": "SelectionSet",
                 "selections": [
                   {
-                    "alias": null,
-                    "args": null,
-                    "concreteType": "ReplyEdge",
-                    "kind": "LinkedField",
-                    "name": "edges",
-                    "plural": true,
-                    "selections": [
-                      {
-                        "alias": null,
-                        "args": null,
-                        "concreteType": "Reply",
-                        "kind": "LinkedField",
-                        "name": "node",
-                        "plural": false,
-                        "selections": [
-                          (v3/*: any*/),
-                          {
-                            "alias": null,
-                            "args": null,
-                            "kind": "ScalarField",
-                            "name": "text",
-                            "storageKey": null
-                          },
-                          (v2/*: any*/)
-                        ],
-                        "storageKey": null
-                      },
-                      {
-                        "alias": null,
-                        "args": null,
-                        "kind": "ScalarField",
-                        "name": "cursor",
-                        "storageKey": null
-                      }
-                    ],
-                    "storageKey": null
+                    "kind": "Field",
+                    "name": {
+                      "kind": "Name",
+                      "value": "edges"
+                    },
+                    "selectionSet": {
+                      "kind": "SelectionSet",
+                      "selections": [
+                        {
+                          "kind": "Field",
+                          "name": (v7/*: any*/),
+                          "selectionSet": {
+                            "kind": "SelectionSet",
+                            "selections": [
+                              (v12/*: any*/),
+                              {
+                                "kind": "Field",
+                                "name": {
+                                  "kind": "Name",
+                                  "value": "text"
+                                }
+                              },
+                              (v9/*: any*/)
+                            ]
+                          }
+                        },
+                        {
+                          "kind": "Field",
+                          "name": (v2/*: any*/)
+                        }
+                      ]
+                    }
                   },
                   {
-                    "alias": null,
-                    "args": null,
-                    "concreteType": "PageInfo",
-                    "kind": "LinkedField",
-                    "name": "pageInfo",
-                    "plural": false,
-                    "selections": [
-                      {
-                        "alias": null,
-                        "args": null,
-                        "kind": "ScalarField",
-                        "name": "hasNextPage",
-                        "storageKey": null
-                      },
-                      {
-                        "alias": null,
-                        "args": null,
-                        "kind": "ScalarField",
-                        "name": "hasPreviousPage",
-                        "storageKey": null
-                      },
-                      {
-                        "alias": null,
-                        "args": null,
-                        "kind": "ScalarField",
-                        "name": "endCursor",
-                        "storageKey": null
-                      },
-                      {
-                        "alias": null,
-                        "args": null,
-                        "kind": "ScalarField",
-                        "name": "startCursor",
-                        "storageKey": null
-                      }
-                    ],
-                    "storageKey": null
+                    "kind": "Field",
+                    "name": {
+                      "kind": "Name",
+                      "value": "pageInfo"
+                    },
+                    "selectionSet": {
+                      "kind": "SelectionSet",
+                      "selections": [
+                        {
+                          "kind": "Field",
+                          "name": {
+                            "kind": "Name",
+                            "value": "hasNextPage"
+                          }
+                        },
+                        {
+                          "kind": "Field",
+                          "name": {
+                            "kind": "Name",
+                            "value": "hasPreviousPage"
+                          }
+                        },
+                        {
+                          "kind": "Field",
+                          "name": {
+                            "kind": "Name",
+                            "value": "endCursor"
+                          }
+                        },
+                        {
+                          "kind": "Field",
+                          "name": {
+                            "kind": "Name",
+                            "value": "startCursor"
+                          }
+                        }
+                      ]
+                    }
                   }
-                ],
-                "storageKey": null
-              },
-              {
-                "alias": null,
-                "args": (v4/*: any*/),
-                "filters": null,
-                "handle": "connection",
-                "key": "ThreadReplies_replies",
-                "kind": "LinkedHandle",
-                "name": "replies"
+                ]
               }
-            ],
-            "type": "Thread",
-            "abstractKey": null
-          }
-        ],
-        "storageKey": null
+            }
+          ]
+        }
       }
     ]
+  }
+};
+return {
+  "executionQueryDocument": {
+    "kind": "Document",
+    "definitions": [
+      {
+        "kind": "OperationDefinition",
+        "operation": "query",
+        "name": (v0/*: any*/),
+        "variableDefinitions": (v6/*: any*/),
+        "selectionSet": {
+          "kind": "SelectionSet",
+          "selections": [
+            {
+              "kind": "Field",
+              "name": (v7/*: any*/),
+              "arguments": (v8/*: any*/),
+              "selectionSet": {
+                "kind": "SelectionSet",
+                "selections": [
+                  (v9/*: any*/),
+                  (v11/*: any*/),
+                  (v12/*: any*/)
+                ]
+              }
+            }
+          ]
+        }
+      },
+      (v13/*: any*/)
+    ]
   },
-  "params": {
-    "cacheID": "e91b9f4012fba3e25fcf1a05a71797f6",
-    "id": null,
-    "metadata": {},
-    "name": "ThreadRepliesPaginationQuery",
-    "operationKind": "query",
-    "text": "query ThreadRepliesPaginationQuery(\n  $count: Int = 2\n  $cursor: String\n  $id: ID!\n) {\n  node(id: $id) {\n    __typename\n    ...ThreadReplies_thread_1G22uz\n    id\n  }\n}\n\nfragment ThreadReplies_thread_1G22uz on Thread {\n  id\n  replies(first: $count, after: $cursor) {\n    edges {\n      node {\n        id\n        text\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      hasNextPage\n      hasPreviousPage\n      endCursor\n      startCursor\n    }\n  }\n}\n"
+  "watchQueryDocument": {
+    "kind": "Document",
+    "definitions": [
+      {
+        "kind": "OperationDefinition",
+        "operation": "query",
+        "name": (v0/*: any*/),
+        "variableDefinitions": (v6/*: any*/),
+        "selectionSet": {
+          "kind": "SelectionSet",
+          "selections": [
+            {
+              "kind": "Field",
+              "name": (v7/*: any*/),
+              "arguments": (v8/*: any*/),
+              "selectionSet": {
+                "kind": "SelectionSet",
+                "selections": [
+                  (v9/*: any*/),
+                  (v11/*: any*/),
+                  (v12/*: any*/),
+                  {
+                    "kind": "InlineFragment",
+                    "typeCondition": {
+                      "kind": "NamedType",
+                      "name": {
+                        "kind": "Name",
+                        "value": "Node"
+                      }
+                    },
+                    "selectionSet": {
+                      "kind": "SelectionSet",
+                      "selections": [
+                        {
+                          "kind": "Field",
+                          "name": {
+                            "kind": "Name",
+                            "value": "__fragments"
+                          },
+                          "directives": [
+                            {
+                              "kind": "Directive",
+                              "name": {
+                                "kind": "Name",
+                                "value": "client"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      (v13/*: any*/)
+    ]
+  },
+  "metadata": {
+    "rootSelection": "node",
+    "mainFragment": {
+      "name": "ThreadReplies_thread_1G22uz",
+      "typeCondition": "Thread"
+    },
+    "connection": {
+      "selectionPath": [
+        "replyWrapper",
+        "replies"
+      ],
+      "forwardCountVariable": "count",
+      "forwardCursorVariable": "cursor"
+    }
   }
 };
 })();
 
-(node as any).hash = "067dd6221ffba07f3f4dafbe954994ce";
-
-export default node;
+export default documents;

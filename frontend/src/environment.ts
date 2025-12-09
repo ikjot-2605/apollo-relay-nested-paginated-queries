@@ -1,30 +1,49 @@
-import {
-  Environment,
-  Network,
-  RecordSource,
-  Store,
-  RequestParameters,
-  Variables,
-} from 'relay-runtime';
+import { ApolloClient, InMemoryCache, HttpLink, defaultDataIdFromObject } from '@apollo/client';
+import { typePoliciesWithGlobalObjectIdStoreKeys } from '@graphitation/apollo-react-relay-duct-tape';
 
-// The network layer – send GraphQL requests to your mock server at port 4000
-async function fetchGraphQL(request: RequestParameters, variables: Variables) {
-  const response = await fetch('/graphql', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
+// Create Apollo Client with duct-tape configuration
+export const apolloClient = new ApolloClient({
+  link: new HttpLink({
+    uri: '/graphql',
+    credentials: 'same-origin',
+  }),
+  cache: new InMemoryCache({
+    addTypename: true,
+    possibleTypes: {
+      Node: ['Thread', 'Reply'],
     },
-    body: JSON.stringify({
-      query: request.text,
-      variables,
-    }),
-  });
-
-  return await response.json();
-}
-
-// Create Relay environment
-export const environment = new Environment({
-  network: Network.create(fetchGraphQL),
-  store: new Store(new RecordSource()),
+    typePolicies: {
+      ...typePoliciesWithGlobalObjectIdStoreKeys,
+      Query: {
+        fields: {
+          ...typePoliciesWithGlobalObjectIdStoreKeys.Query?.fields,
+        },
+      },
+      Thread: {
+        fields: {
+          ...typePoliciesWithGlobalObjectIdStoreKeys.Node?.fields,
+        },
+      },
+      Reply: {
+        fields: {
+          ...typePoliciesWithGlobalObjectIdStoreKeys.Node?.fields,
+        },
+      },
+    },
+    dataIdFromObject(responseObject, keyFieldsContext) {
+      if (
+        responseObject.id &&
+        responseObject.__typename &&
+        ['Thread', 'Reply'].includes(responseObject.__typename)
+      ) {
+        return responseObject.id as string;
+      }
+      return defaultDataIdFromObject(responseObject, keyFieldsContext);
+    },
+  }),
+  defaultOptions: {
+    watchQuery: {
+      fetchPolicy: 'cache-and-network',
+    },
+  },
 });

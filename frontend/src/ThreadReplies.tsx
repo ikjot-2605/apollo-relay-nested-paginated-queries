@@ -1,5 +1,6 @@
 import React from 'react';
-import { graphql, usePaginationFragment } from 'react-relay';
+import { graphql } from '@graphitation/graphql-js-tag';
+import { usePaginationFragment } from '@graphitation/apollo-react-relay-duct-tape';
 import type { ThreadReplies_thread$key } from './__generated__/ThreadReplies_thread.graphql';
 
 type Props = {
@@ -21,19 +22,22 @@ export function ThreadReplies(props: Props) {
         cursor: { type: "String" }
       ) {
         id
-        replies(first: $count, after: $cursor)
-          @connection(key: "ThreadReplies_replies") {
-          edges {
-            node {
-              id
-              text
+        replyWrapper {
+          id
+          replies(first: $count, after: $cursor)
+            @connection(key: "ThreadReplies_replies") {
+            edges {
+              node {
+                id
+                text
+              }
             }
-          }
-          pageInfo {
-            hasNextPage
-            hasPreviousPage
-            endCursor
-            startCursor
+            pageInfo {
+              hasNextPage
+              hasPreviousPage
+              endCursor
+              startCursor
+            }
           }
         }
       }
@@ -41,7 +45,7 @@ export function ThreadReplies(props: Props) {
     props.threadRef
   );
 
-  const replyEdges = data.replies?.edges ?? [];
+  const replyEdges = data.replyWrapper?.replies?.edges ?? [];
 
   return (
     <div style={{ marginLeft: 16 }}>
