@@ -16,36 +16,12 @@ export const apolloClient = new ApolloClient({
       ...typePoliciesWithGlobalObjectIdStoreKeys,
       Query: {
         fields: {
-          ...typePoliciesWithGlobalObjectIdStoreKeys.Query.fields,
-          threads: {
-            keyArgs: false,
-            merge(existing, incoming, { args }) {
-              if (!existing) return incoming;
-              if (!args?.after) return incoming;
-              
-              return {
-                ...incoming,
-                edges: [...(existing.edges || []), ...(incoming.edges || [])],
-              };
-            },
-          },
+          ...typePoliciesWithGlobalObjectIdStoreKeys.Query?.fields,
         },
       },
       Thread: {
         fields: {
           ...typePoliciesWithGlobalObjectIdStoreKeys.Node?.fields,
-          replies: {
-            keyArgs: false,
-            merge(existing, incoming, { args }) {
-              if (!existing) return incoming;
-              if (!args?.after) return incoming;
-              
-              return {
-                ...incoming,
-                edges: [...(existing.edges || []), ...(incoming.edges || [])],
-              };
-            },
-          },
         },
       },
       Reply: {

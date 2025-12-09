@@ -42,7 +42,7 @@ class ErrorBoundary extends React.Component<
 const App: React.FC = () => {
   const { data, error } = useLazyLoadQuery<ThreadsRootQueryType>(
     ThreadsRootQuery,
-    { count: 5, cursor: null }
+    { count: 5, cursor: null } // why cursor is null? 
   );
 
   console.log('Query state:', { data, error });

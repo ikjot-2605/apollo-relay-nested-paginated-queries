@@ -43,6 +43,11 @@ type ReplyEdge {
 type Thread implements Node {
   id: ID!
   title: String!
+  replyWrapper: ReplyWrapper!
+}
+
+type ReplyWrapper {
+  id: ID!
   replies(first: Int, after: String): ReplyConnection!
 }
 

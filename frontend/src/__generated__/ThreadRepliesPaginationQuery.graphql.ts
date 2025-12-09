@@ -138,121 +138,134 @@ v13 = {
         "kind": "Field",
         "name": {
           "kind": "Name",
-          "value": "replies"
+          "value": "replyWrapper"
         },
-        "arguments": [
-          {
-            "kind": "Argument",
-            "name": {
-              "kind": "Name",
-              "value": "first"
-            },
-            "value": (v1/*: any*/)
-          },
-          {
-            "kind": "Argument",
-            "name": {
-              "kind": "Name",
-              "value": "after"
-            },
-            "value": (v3/*: any*/)
-          }
-        ],
-        "directives": [
-          {
-            "kind": "Directive",
-            "name": {
-              "kind": "Name",
-              "value": "connection"
-            },
-            "arguments": [
-              {
-                "kind": "Argument",
-                "name": {
-                  "kind": "Name",
-                  "value": "key"
-                },
-                "value": {
-                  "kind": "StringValue",
-                  "value": "ThreadReplies_replies",
-                  "block": false
-                }
-              }
-            ]
-          }
-        ],
         "selectionSet": {
           "kind": "SelectionSet",
           "selections": [
+            (v12/*: any*/),
             {
               "kind": "Field",
               "name": {
                 "kind": "Name",
-                "value": "edges"
+                "value": "replies"
               },
+              "arguments": [
+                {
+                  "kind": "Argument",
+                  "name": {
+                    "kind": "Name",
+                    "value": "first"
+                  },
+                  "value": (v1/*: any*/)
+                },
+                {
+                  "kind": "Argument",
+                  "name": {
+                    "kind": "Name",
+                    "value": "after"
+                  },
+                  "value": (v3/*: any*/)
+                }
+              ],
+              "directives": [
+                {
+                  "kind": "Directive",
+                  "name": {
+                    "kind": "Name",
+                    "value": "connection"
+                  },
+                  "arguments": [
+                    {
+                      "kind": "Argument",
+                      "name": {
+                        "kind": "Name",
+                        "value": "key"
+                      },
+                      "value": {
+                        "kind": "StringValue",
+                        "value": "ThreadReplies_replies",
+                        "block": false
+                      }
+                    }
+                  ]
+                }
+              ],
               "selectionSet": {
                 "kind": "SelectionSet",
                 "selections": [
                   {
                     "kind": "Field",
-                    "name": (v7/*: any*/),
+                    "name": {
+                      "kind": "Name",
+                      "value": "edges"
+                    },
                     "selectionSet": {
                       "kind": "SelectionSet",
                       "selections": [
-                        (v12/*: any*/),
                         {
                           "kind": "Field",
-                          "name": {
-                            "kind": "Name",
-                            "value": "text"
+                          "name": (v7/*: any*/),
+                          "selectionSet": {
+                            "kind": "SelectionSet",
+                            "selections": [
+                              (v12/*: any*/),
+                              {
+                                "kind": "Field",
+                                "name": {
+                                  "kind": "Name",
+                                  "value": "text"
+                                }
+                              },
+                              (v9/*: any*/)
+                            ]
                           }
                         },
-                        (v9/*: any*/)
+                        {
+                          "kind": "Field",
+                          "name": (v2/*: any*/)
+                        }
                       ]
                     }
                   },
                   {
                     "kind": "Field",
-                    "name": (v2/*: any*/)
-                  }
-                ]
-              }
-            },
-            {
-              "kind": "Field",
-              "name": {
-                "kind": "Name",
-                "value": "pageInfo"
-              },
-              "selectionSet": {
-                "kind": "SelectionSet",
-                "selections": [
-                  {
-                    "kind": "Field",
                     "name": {
                       "kind": "Name",
-                      "value": "hasNextPage"
-                    }
-                  },
-                  {
-                    "kind": "Field",
-                    "name": {
-                      "kind": "Name",
-                      "value": "hasPreviousPage"
-                    }
-                  },
-                  {
-                    "kind": "Field",
-                    "name": {
-                      "kind": "Name",
-                      "value": "endCursor"
-                    }
-                  },
-                  {
-                    "kind": "Field",
-                    "name": {
-                      "kind": "Name",
-                      "value": "startCursor"
+                      "value": "pageInfo"
+                    },
+                    "selectionSet": {
+                      "kind": "SelectionSet",
+                      "selections": [
+                        {
+                          "kind": "Field",
+                          "name": {
+                            "kind": "Name",
+                            "value": "hasNextPage"
+                          }
+                        },
+                        {
+                          "kind": "Field",
+                          "name": {
+                            "kind": "Name",
+                            "value": "hasPreviousPage"
+                          }
+                        },
+                        {
+                          "kind": "Field",
+                          "name": {
+                            "kind": "Name",
+                            "value": "endCursor"
+                          }
+                        },
+                        {
+                          "kind": "Field",
+                          "name": {
+                            "kind": "Name",
+                            "value": "startCursor"
+                          }
+                        }
+                      ]
                     }
                   }
                 ]
@@ -364,6 +377,7 @@ return {
     },
     "connection": {
       "selectionPath": [
+        "replyWrapper",
         "replies"
       ],
       "forwardCountVariable": "count",

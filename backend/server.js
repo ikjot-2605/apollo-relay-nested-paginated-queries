@@ -8,6 +8,11 @@ const typeDefs = gql`
   type Thread implements Node {
     id: ID!
     title: String!
+    replyWrapper: ReplyWrapper!
+  }
+
+  type ReplyWrapper {
+    id: ID!
     replies(first: Int, after: String): ReplyConnection!
   }
 
@@ -50,7 +55,7 @@ const typeDefs = gql`
 `;
 
 function generateThread(threadNum) {
-  const numReplies = Math.floor(Math.random() * 20) + 1;
+  const numReplies = Math.floor(Math.random() * 50) + 1;
   const replies = [];
   
   for (let i = 0; i < numReplies; i++) {
@@ -118,12 +123,49 @@ function getThread(threadNum) {
   return threadCache.get(threadNum);
 }
 
-function getThreadsInRange(start, end) {
+function getThreadsInRange(start, end, requestedFields = {}) {
   const threads = [];
   for (let i = start; i < end; i++) {
-    threads.push(getThread(i));
+    const needsFullThread = requestedFields.replies;
+    
+    let thread;
+    if (needsFullThread) {
+      thread = getThread(i);
+    } else {
+      thread = {
+        id: `thread-${i}`,
+        title: `Thread ${i}: ${generateRandomTitle()}`,
+      };
+    }
+    const filteredThread = { id: thread.id };
+    
+    if (requestedFields.title) {
+      filteredThread.title = thread.title;
+    }
+    if (requestedFields.replies && thread.replies) {
+      filteredThread.replies = thread.replies;
+    }
+    
+    threads.push(filteredThread);
   }
   return threads;
+}
+
+function getRequestedFields(info) {
+  const fields = {};
+  const threadFields = info.fieldNodes[0]?.selectionSet?.selections
+    ?.find(s => s.name?.value === 'edges')
+    ?.selectionSet?.selections
+    ?.find(s => s.name?.value === 'node')
+    ?.selectionSet?.selections || [];
+  
+  threadFields.forEach(field => {
+    if (field.name) {
+      fields[field.name.value] = true;
+    }
+  });
+  
+  return fields;
 }
 
 function encodeCursor(prefix, index) {
@@ -148,10 +190,12 @@ function decodeCursor(cursor, expectedPrefix) {
 
 const resolvers = {
   Query: {
-    threads: (_, { first = 10, after }) => {
+    threads: (_, { first = 10, after }, context, info) => {
       const startIndex = after != null ? decodeCursor(after, "thread") + 1 : 0;
+      const requestedFields = getRequestedFields(info);
+      console.log("Query.threads - Requested fields:", requestedFields);
 
-      const slice = getThreadsInRange(startIndex, startIndex + first);
+      const slice = getThreadsInRange(startIndex, startIndex + first, requestedFields);
 
       const edges = slice.map((thread, i) => {
         const realIndex = startIndex + i;
@@ -198,11 +242,31 @@ const resolvers = {
   },
 
   Thread: {
-    replies: (thread, { first = 10, after }) => {
+    replyWrapper: (thread) => {
+      console.log("Thread.replyWrapper resolver - thread object:", thread);
+      // Only return the id, not the full thread data
+      return {
+        id: thread.id,
+      };
+    },
+  },
+
+  ReplyWrapper: {
+    replies: (replyWrapper, { first = 10, after }) => {
+      console.log("ReplyWrapper object:", replyWrapper);
+      
+      // Now we need to fetch the thread by ID to get its replies
+      const threadMatch = replyWrapper.id.match(/^thread-(\d+)$/);
+      if (!threadMatch) {
+        return { edges: [], pageInfo: { hasNextPage: false, hasPreviousPage: false, startCursor: null, endCursor: null } };
+      }
+      
+      const threadNum = parseInt(threadMatch[1], 10);
+      const thread = getThread(threadNum);
       const replies = thread.replies || [];
 
       const startIndex =
-        after != null ? decodeCursor(after, `reply-${thread.id}`) + 1 : 0;
+        after != null ? decodeCursor(after, `reply-${replyWrapper.id}`) + 1 : 0;
 
       const slice = replies.slice(startIndex, startIndex + first);
 
@@ -210,7 +274,7 @@ const resolvers = {
         const realIndex = startIndex + i;
         return {
           node: reply,
-          cursor: encodeCursor(`reply-${thread.id}`, realIndex),
+          cursor: encodeCursor(`reply-${replyWrapper.id}`, realIndex),
         };
       });
 

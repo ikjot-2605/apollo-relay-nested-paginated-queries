@@ -243,86 +243,99 @@ return {
               "kind": "Field",
               "name": {
                 "kind": "Name",
-                "value": "replies"
+                "value": "replyWrapper"
               },
-              "arguments": [
-                {
-                  "kind": "Argument",
-                  "name": (v9/*: any*/),
-                  "value": {
-                    "kind": "IntValue",
-                    "value": "2"
-                  }
-                }
-              ],
-              "directives": [
-                {
-                  "kind": "Directive",
-                  "name": (v10/*: any*/),
-                  "arguments": [
-                    {
-                      "kind": "Argument",
-                      "name": (v11/*: any*/),
-                      "value": {
-                        "kind": "StringValue",
-                        "value": "ThreadReplies_replies",
-                        "block": false
-                      }
-                    }
-                  ]
-                }
-              ],
               "selectionSet": {
                 "kind": "SelectionSet",
                 "selections": [
+                  (v8/*: any*/),
                   {
                     "kind": "Field",
-                    "name": (v12/*: any*/),
+                    "name": {
+                      "kind": "Name",
+                      "value": "replies"
+                    },
+                    "arguments": [
+                      {
+                        "kind": "Argument",
+                        "name": (v9/*: any*/),
+                        "value": {
+                          "kind": "IntValue",
+                          "value": "2"
+                        }
+                      }
+                    ],
+                    "directives": [
+                      {
+                        "kind": "Directive",
+                        "name": (v10/*: any*/),
+                        "arguments": [
+                          {
+                            "kind": "Argument",
+                            "name": (v11/*: any*/),
+                            "value": {
+                              "kind": "StringValue",
+                              "value": "ThreadReplies_replies",
+                              "block": false
+                            }
+                          }
+                        ]
+                      }
+                    ],
                     "selectionSet": {
                       "kind": "SelectionSet",
                       "selections": [
                         {
                           "kind": "Field",
-                          "name": (v13/*: any*/),
+                          "name": (v12/*: any*/),
                           "selectionSet": {
                             "kind": "SelectionSet",
                             "selections": [
-                              (v8/*: any*/),
+                              {
+                                "kind": "Field",
+                                "name": (v13/*: any*/),
+                                "selectionSet": {
+                                  "kind": "SelectionSet",
+                                  "selections": [
+                                    (v8/*: any*/),
+                                    {
+                                      "kind": "Field",
+                                      "name": {
+                                        "kind": "Name",
+                                        "value": "text"
+                                      }
+                                    },
+                                    (v14/*: any*/)
+                                  ]
+                                }
+                              },
+                              (v15/*: any*/)
+                            ]
+                          }
+                        },
+                        {
+                          "kind": "Field",
+                          "name": (v16/*: any*/),
+                          "selectionSet": {
+                            "kind": "SelectionSet",
+                            "selections": [
+                              (v17/*: any*/),
                               {
                                 "kind": "Field",
                                 "name": {
                                   "kind": "Name",
-                                  "value": "text"
+                                  "value": "hasPreviousPage"
                                 }
                               },
-                              (v14/*: any*/)
+                              (v18/*: any*/),
+                              {
+                                "kind": "Field",
+                                "name": {
+                                  "kind": "Name",
+                                  "value": "startCursor"
+                                }
+                              }
                             ]
-                          }
-                        },
-                        (v15/*: any*/)
-                      ]
-                    }
-                  },
-                  {
-                    "kind": "Field",
-                    "name": (v16/*: any*/),
-                    "selectionSet": {
-                      "kind": "SelectionSet",
-                      "selections": [
-                        (v17/*: any*/),
-                        {
-                          "kind": "Field",
-                          "name": {
-                            "kind": "Name",
-                            "value": "hasPreviousPage"
-                          }
-                        },
-                        (v18/*: any*/),
-                        {
-                          "kind": "Field",
-                          "name": {
-                            "kind": "Name",
-                            "value": "startCursor"
                           }
                         }
                       ]
